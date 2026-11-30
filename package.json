@@ -1,0 +1,14 @@
+{
+  "name": "pharmaguard-2036",
+  "version": "1.0.0",
+  "description": "Autonomous Multi-Source Pharmacovigilance & Polypharmacy Safety Copilot for BUILD 2036",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "bench": "node scripts/benchmark.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}

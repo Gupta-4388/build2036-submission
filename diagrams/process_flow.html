@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<style>
+  body { margin:0; background:#ffffff; font-family:'Segoe UI',sans-serif; display:flex; align-items:center; justify-content:center; height:540px; }
+  svg { width:1180px; height:510px; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1180 510" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b1f3a"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Title pill -->
+  <rect x="20" y="14" width="1140" height="44" rx="8" fill="#0b1f3a"/>
+  <text x="590" y="42" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">End-to-End Agentic Process Flow &amp; Use-Case Pipeline</text>
+
+  <!-- Step 1 -->
+  <rect x="25" y="88" width="205" height="165" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="25" y="88" width="205" height="34" rx="12" fill="#dc2626"/>
+  <text x="127" y="110" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">1. CLINICIAN / PATIENT INPUT</text>
+  <text x="40" y="145" fill="#0f172a" font-size="13" font-weight="700">Medication Regimen</text>
+  <text x="40" y="168" fill="#475569" font-size="12">• 1–4 co-prescribed drugs</text>
+  <text x="40" y="188" fill="#475569" font-size="12">• Primary clinical condition</text>
+  <text x="40" y="208" fill="#475569" font-size="12">• Quick safety presets</text>
+  <text x="40" y="232" fill="#dc2626" font-size="11.5" font-weight="700">Decision: Single vs Polypharmacy</text>
+
+  <line x1="230" y1="170" x2="262" y2="170" stroke="#0b1f3a" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 -->
+  <rect x="268" y="88" width="215" height="165" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="268" y="88" width="215" height="34" rx="12" fill="#0b1f3a"/>
+  <text x="375" y="110" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">2. PARALLEL API DISPATCH</text>
+  <text x="283" y="145" fill="#0f172a" font-size="13" font-weight="700">4 Live Public Sources</text>
+  <text x="283" y="168" fill="#475569" font-size="12">• openFDA FAERS Events</text>
+  <text x="283" y="188" fill="#475569" font-size="12">• openFDA Drug Labels</text>
+  <text x="283" y="208" fill="#475569" font-size="12">• ClinicalTrials.gov v2</text>
+  <text x="283" y="232" fill="#2563eb" font-size="11.5" font-weight="700">Auto-broadens if 0 trials match</text>
+
+  <line x1="483" y1="170" x2="515" y2="170" stroke="#0b1f3a" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 -->
+  <rect x="521" y="88" width="225" height="165" rx="12" fill="#fff1f2" stroke="#fecaca" stroke-width="2"/>
+  <rect x="521" y="88" width="225" height="34" rx="12" fill="#dc2626"/>
+  <text x="633" y="110" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">3. CROSS-DRUG REASONING</text>
+  <text x="536" y="145" fill="#0f172a" font-size="13" font-weight="700">Conflict &amp; Signal Engine</text>
+  <text x="536" y="168" fill="#475569" font-size="12">• Pairwise FDA label scan</text>
+  <text x="536" y="188" fill="#475569" font-size="12">• Shared MedDRA clusters</text>
+  <text x="536" y="208" fill="#475569" font-size="12">• Boxed warning &amp; severity</text>
+  <text x="536" y="232" fill="#dc2626" font-size="11.5" font-weight="700">Outputs 0–100 Risk Score</text>
+
+  <line x1="746" y1="170" x2="778" y2="170" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+
+  <!-- Step 4 -->
+  <rect x="784" y="88" width="370" height="165" rx="12" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="2"/>
+  <rect x="784" y="88" width="370" height="34" rx="12" fill="#059669"/>
+  <text x="969" y="110" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">4. CLINICAL ESCALATION &amp; CITATIONS</text>
+  <text x="802" y="145" fill="#0f172a" font-size="13" font-weight="700">Actionable Decision Output</text>
+  <text x="802" y="168" fill="#334155" font-size="12">• Risk Tier: CRITICAL / HIGH / MODERATE / LOW</text>
+  <text x="802" y="188" fill="#334155" font-size="12">• Monitoring Checkpoints (INR, renal eGFR, GI)</text>
+  <text x="802" y="208" fill="#334155" font-size="12">• Clickable NCT Trials &amp; PubMed PMIDs</text>
+  <text x="802" y="232" fill="#059669" font-size="11.5" font-weight="700">• Exportable Audit JSON for EHR / Review</text>
+
+  <!-- Use Case Swimlane Bottom -->
+  <rect x="25" y="285" width="1130" height="200" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="45" y="315" fill="#0b1f3a" font-size="15" font-weight="800">Primary Use Cases Supported</text>
+
+  <rect x="45" y="335" width="340" height="130" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="62" y="362" fill="#dc2626" font-size="13.5" font-weight="700">Use Case A: OPD Polypharmacy Audit</text>
+  <text x="62" y="385" fill="#475569" font-size="12">Primary-care doctor prescribes Warfarin + Aspirin</text>
+  <text x="62" y="404" fill="#475569" font-size="12">+ Amiodarone. System flags 98/100 CRITICAL</text>
+  <text x="62" y="423" fill="#475569" font-size="12">hemorrhage overlap + 4 FDA label cross-hits</text>
+  <text x="62" y="442" fill="#475569" font-size="12">in ~3.1s before dispensing.</text>
+
+  <rect x="415" y="335" width="340" height="130" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="432" y="362" fill="#0b1f3a" font-size="13.5" font-weight="700">Use Case B: Pharmacovigilance Triage</text>
+  <text x="432" y="385" fill="#475569" font-size="12">Hospital safety officer inspects Cardio-Renal</text>
+  <text x="432" y="404" fill="#475569" font-size="12">regimen (Metformin + Lisinopril + Ibuprofen)</text>
+  <text x="432" y="423" fill="#475569" font-size="12">for Acute Kidney Injury &amp; Lactic Acidosis</text>
+  <text x="432" y="442" fill="#475569" font-size="12">clusters across FAERS + PubMed.</text>
+
+  <rect x="785" y="335" width="350" height="130" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="802" y="362" fill="#059669" font-size="13.5" font-weight="700">Use Case C: Safer Alternative Trial Lookup</text>
+  <text x="802" y="385" fill="#475569" font-size="12">Oncology / chronic care specialist queries</text>
+  <text x="802" y="404" fill="#475569" font-size="12">Pembrolizumab + Prednisone; retrieves live</text>
+  <text x="802" y="423" fill="#475569" font-size="12">recruiting ClinicalTrials.gov v2 NCT studies</text>
+  <text x="802" y="442" fill="#475569" font-size="12">and peer-reviewed management citations.</text>
+</svg>
+</body>
+</html>

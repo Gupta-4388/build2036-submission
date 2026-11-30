@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PharmacoGuard 2036 — Autonomous Pharmacovigilance &amp; Polypharmacy Copilot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">PG</div>
+      <div>
+        <h1>PharmacoGuard <span class="accent">2036</span></h1>
+        <p class="subtitle">Autonomous Multi-Source Pharmacovigilance &amp; Polypharmacy Safety Engine</p>
+      </div>
+    </div>
+    <div class="status-pills">
+      <span class="pill pill-live" id="modePill">Ready • Live FDA + NIH + ClinicalTrials</span>
+      <span class="pill pill-track">BUILD 2036 • Health &amp; BioTech</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card input-card">
+      <div class="input-header">
+        <div>
+          <h2>Regimen &amp; Clinical Context Input</h2>
+          <p class="muted">Enter 1–4 co-prescribed medications to run autonomous cross-label interaction checks, FAERS signal clustering, and recruiting trial discovery.</p>
+        </div>
+        <div class="presets">
+          <span class="preset-label">Quick Presets:</span>
+          <button class="chip" data-drugs="warfarin,aspirin,amiodarone" data-cond="atrial fibrillation">Anticoagulant Polypharmacy</button>
+          <button class="chip" data-drugs="metformin,lisinopril,ibuprofen" data-cond="type 2 diabetes">Cardio-Renal Triple Whammy</button>
+          <button class="chip" data-drugs="pembrolizumab,prednisone" data-cond="non-small cell lung cancer">Immuno-Oncology Check</button>
+        </div>
+      </div>
+
+      <form id="analyzeForm" class="query-grid">
+        <div class="field">
+          <label for="drugsInput">Medications (comma-separated, max 4)</label>
+          <input id="drugsInput" type="text" value="warfarin, aspirin, amiodarone" placeholder="e.g. warfarin, aspirin, amiodarone" required />
+        </div>
+        <div class="field">
+          <label for="conditionInput">Primary Condition (optional)</label>
+          <input id="conditionInput" type="text" value="atrial fibrillation" placeholder="e.g. atrial fibrillation, diabetes" />
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn-primary" id="runBtn">Run Safety Audit</button>
+          <button type="button" class="btn-secondary" id="exportBtn" disabled>Export JSON</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="loadingBanner" class="loading-banner hidden">
+      <div class="spinner"></div>
+      <span>Dispatching parallel live queries to OpenFDA FAERS, OpenFDA Drug Labels, ClinicalTrials.gov v2, and NCBI PubMed...</span>
+    </div>
+
+    <div id="errorBanner" class="error-banner hidden"></div>
+
+    <section id="resultsGrid" class="results-grid hidden">
+      <!-- Row 1: Risk Score + Breakdown + Checkpoints -->
+      <div class="card score-card">
+        <div class="card-title-row">
+          <h3>Composite Polypharmacy Risk</h3>
+          <span class="tier-badge" id="tierBadge">—</span>
+        </div>
+        <div class="gauge-wrap">
+          <div id="gaugeSvgWrap"></div>
+          <div class="breakdown-bars" id="breakdownBars"></div>
+        </div>
+        <div class="meta-strip" id="metaStrip"></div>
+      </div>
+
+      <div class="card checkpoints-card">
+        <h3>Autonomous Clinical Checkpoints</h3>
+        <ul id="checkpointsList" class="checkpoints-list"></ul>
+        <div class="cross-matches" id="crossMatchesBox"></div>
+      </div>
+
+      <!-- Row 2: 4-Step Agentic Reasoning Trace -->
+      <div class="card trace-card full-span">
+        <div class="card-title-row">
+          <h3>4-Step Autonomous Agent Reasoning Trace</h3>
+          <span class="muted small" id="latencyBadge"></span>
+        </div>
+        <div id="traceTimeline" class="trace-timeline"></div>
+      </div>
+
+      <!-- Row 3: Shared FAERS Adverse Reactions Chart + Drug Profiles -->
+      <div class="card chart-card">
+        <h3>Shared FAERS Adverse Reaction Signals (Cross-Drug Overlap)</h3>
+        <div id="reactionsChartWrap" class="chart-wrap"></div>
+      </div>
+
+      <div class="card profiles-card">
+        <h3>Per-Drug FDA Label &amp; FAERS Safety Summary</h3>
+        <div id="drugProfilesList" class="profiles-list"></div>
+      </div>
+
+      <!-- Row 4: Recruiting Clinical Trials + PubMed Citations -->
+      <div class="card trials-card">
+        <h3>Recruiting ClinicalTrials.gov Studies (v2 API)</h3>
+        <div id="trialsList" class="evidence-list"></div>
+      </div>
+
+      <div class="card pubmed-card">
+        <h3>Peer-Reviewed Evidence (NCBI PubMed)</h3>
+        <div id="pubmedList" class="evidence-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Data Sources: openFDA Drug Event &amp; Label APIs (https://open.fda.gov), ClinicalTrials.gov API v2, NCBI PubMed E-utilities. Research &amp; clinical decision support only — not a substitute for physician judgment.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

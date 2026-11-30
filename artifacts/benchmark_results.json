@@ -1,0 +1,54 @@
+﻿[
+  {
+    "case": "Anticoagulant Polypharmacy",
+    "status": 200,
+    "mode": "LIVE_PUBLIC_APIS",
+    "wallMs": 3425,
+    "serverLatencyMs": 3409,
+    "riskScore": 98,
+    "riskTier": "CRITICAL",
+    "labelMatches": 4,
+    "sharedReactions": 10,
+    "trialsFound": 6,
+    "pubmedFound": 5
+  },
+  {
+    "case": "Cardio-Renal Triple Whammy",
+    "status": 200,
+    "mode": "LIVE_PUBLIC_APIS",
+    "wallMs": 2027,
+    "serverLatencyMs": 2023,
+    "riskScore": 97,
+    "riskTier": "CRITICAL",
+    "labelMatches": 2,
+    "sharedReactions": 10,
+    "trialsFound": 6,
+    "pubmedFound": 5
+  },
+  {
+    "case": "Immuno-Oncology Check",
+    "status": 200,
+    "mode": "LIVE_PUBLIC_APIS",
+    "wallMs": 1894,
+    "serverLatencyMs": 1892,
+    "riskScore": 80,
+    "riskTier": "CRITICAL",
+    "labelMatches": 2,
+    "sharedReactions": 8,
+    "trialsFound": 6,
+    "pubmedFound": 5
+  },
+  {
+    "case": "Single-Agent Control (Cetirizine)",
+    "status": 200,
+    "mode": "LIVE_PUBLIC_APIS",
+    "wallMs": 1521,
+    "serverLatencyMs": 1519,
+    "riskScore": 19,
+    "riskTier": "LOW",
+    "labelMatches": 0,
+    "sharedReactions": 0,
+    "trialsFound": 2,
+    "pubmedFound": 5
+  }
+]
